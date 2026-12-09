@@ -1,0 +1,33 @@
+dataset:
+  name: bloodmnist
+  image_size: 28
+  input_channels: 3
+  num_classes: 8
+  file: data/bloodmnist.npz
+  url: https://zenodo.org/records/10519652/files/bloodmnist.npz?download=1
+  md5: 7053d0359d879ad8a5505303e11de1dc
+training:
+  batch_size: 128
+  max_epochs: 30
+  patience: 5
+  weight_decay: 0.0001
+  optimizer: adam
+  loss: cross_entropy
+  cpu_threads: 4
+tuning:
+  learning_rates: [0.001, 0.0001]
+  dropout_rates: [0.2, 0.3, 0.5]
+  selection_metric: validation_nll
+experiment:
+  seeds: [42, 123, 2026]
+  tuning_seed: 42
+uncertainty:
+  mc_samples: [10, 30, 50]
+  calibration_bins: 15
+  coverage: 0.8
+robustness:
+  noise_std: [0.0, 0.1, 0.2]
+  noise_seed: 97
+output:
+  model_dir: models
+  results_dir: results
